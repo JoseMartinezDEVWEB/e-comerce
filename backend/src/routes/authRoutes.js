@@ -1,6 +1,13 @@
 const express = require('express');
 const router = express.Router();
 const authController = require('../controllers/authController');
+const { authenticateToken, authorizeRoles } = require('../middlewares/authMiddleware');
+
+/**
+ * @route POST /api/auth/register-owner
+ * @description Ruta para el registro de nuevos dueños (solo ADMIN).
+ */
+router.post('/register-owner', authenticateToken, authorizeRoles('ADMIN'), authController.registerOwner);
 
 /**
  * @route POST /api/auth/register

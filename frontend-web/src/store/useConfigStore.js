@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import axios from 'axios';
 
+import API_URL from '../config';
+
 /**
  * @store useConfigStore
  * @description Estado global para la configuración dinámica de la aplicación (colores, logo, etc).
@@ -12,6 +14,7 @@ export const useConfigStore = create((set) => ({
         logoUrl: null,
         bannerUrl: null,
         animationType: 'fade',
+        invoiceFormat: 'Ticket',
     },
     loading: false,
 
@@ -22,7 +25,7 @@ export const useConfigStore = create((set) => ({
     fetchConfig: async () => {
         set({ loading: true });
         try {
-            const response = await axios.get('http://localhost:4000/api/config');
+            const response = await axios.get(`${API_URL}/api/config`);
             const newConfig = response.data;
             set({ config: newConfig, loading: false });
 

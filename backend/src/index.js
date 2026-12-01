@@ -7,6 +7,9 @@ const cors = require('cors');
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const configRoutes = require('./routes/configRoutes');
+const aiRoutes = require('./routes/aiRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+const publicationRoutes = require('./routes/publicationRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -19,6 +22,9 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/config', configRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/orders', orderRoutes);
+app.use('/api/publications', publicationRoutes);
 
 /**
  * @function handleRoot

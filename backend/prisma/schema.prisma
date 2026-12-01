@@ -23,8 +23,9 @@ model User {
   name      String
   role      Role     @default(CUSTOMER)
   
-  profile   Profile?
-  orders    Order[]
+  profile       Profile?
+  orders        Order[]
+  publications  Publication[]
   
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -45,11 +46,17 @@ model Profile {
 // =======================
 model AppConfig {
   id               String   @id @default(uuid())
+  appName          String   @default("MI TIENDA")
   logoUrl          String?
   bannerUrl        String?
+  homeImageUrl     String?
+  aboutUsImageUrl  String?
+  homeText         String?  @default("Bienvenido a la mejor experiencia de compras.")
+  aboutUsText      String?  @default("Somos una tienda dedicada a ofrecer lo mejor.")
   primaryColor     String   @default("#000000") // Código Hex
   secondaryColor   String   @default("#ffffff") // Código Hex
   animationType    String   @default("fade")    // Ej: 'fade', 'slide', 'scale'
+  invoiceFormat    String   @default("Ticket")  // Formato de factura: 'Ticket', 'Simple', 'Detallada'
   
   updatedAt        DateTime @updatedAt
 }
@@ -98,8 +105,8 @@ enum OrderStatus {
 
 model Order {
   id          String      @id @default(uuid())
-  userId      String
-  user        User        @relation(fields: [userId], references: [id])
+  userId      String?
+  user        User?       @relation(fields: [userId], references: [id])
   
   status      OrderStatus @default(PENDING)
   totalAmount Float
@@ -120,4 +127,19 @@ model OrderItem {
   
   quantity  Int
   price     Float   // Precio histórico al momento de la compra
+}
+
+// =======================
+// PUBLICACIONES / BLOG
+// =======================
+model Publication {
+  id          String   @id @default(uuid())
+  title       String
+  content     String
+  imageUrl    String?
+  authorId    String
+  author      User     @relation(fields: [authorId], references: [id])
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

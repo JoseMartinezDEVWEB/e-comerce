@@ -14,7 +14,13 @@ exports.getAppConfig = async (req, res) => {
                 secondaryColor: "#ffffff",
                 animationType: "fade",
                 logoUrl: null,
-                bannerUrl: null
+                bannerUrl: null,
+                invoiceFormat: "Ticket",
+                appName: "MI TIENDA",
+                homeImageUrl: null,
+                aboutUsImageUrl: null,
+                homeText: "Bienvenido a la mejor experiencia de compras.",
+                aboutUsText: "Somos una tienda dedicada a ofrecer lo mejor."
             });
         }
         res.json(config);
@@ -25,7 +31,13 @@ exports.getAppConfig = async (req, res) => {
             secondaryColor: "#ffffff",
             animationType: "fade",
             logoUrl: null,
-            bannerUrl: null
+            bannerUrl: null,
+            invoiceFormat: "Ticket",
+            appName: "MI TIENDA",
+            homeImageUrl: null,
+            aboutUsImageUrl: null,
+            homeText: "Bienvenido a la mejor experiencia de compras.",
+            aboutUsText: "Somos una tienda dedicada a ofrecer lo mejor."
         });
     }
 };
@@ -36,7 +48,7 @@ exports.getAppConfig = async (req, res) => {
  */
 exports.updateAppConfig = async (req, res) => {
     try {
-        const { primaryColor, secondaryColor, animationType, logoUrl, bannerUrl } = req.body;
+        const { primaryColor, secondaryColor, animationType, logoUrl, bannerUrl, invoiceFormat, appName, homeImageUrl, aboutUsImageUrl, homeText, aboutUsText } = req.body;
 
         const existingConfig = await prisma.appConfig.findFirst();
 
@@ -44,11 +56,11 @@ exports.updateAppConfig = async (req, res) => {
         if (existingConfig) {
             config = await prisma.appConfig.update({
                 where: { id: existingConfig.id },
-                data: { primaryColor, secondaryColor, animationType, logoUrl, bannerUrl }
+                data: { primaryColor, secondaryColor, animationType, logoUrl, bannerUrl, invoiceFormat, appName, homeImageUrl, aboutUsImageUrl, homeText, aboutUsText }
             });
         } else {
             config = await prisma.appConfig.create({
-                data: { primaryColor, secondaryColor, animationType, logoUrl, bannerUrl }
+                data: { primaryColor, secondaryColor, animationType, logoUrl, bannerUrl, invoiceFormat, appName, homeImageUrl, aboutUsImageUrl, homeText, aboutUsText }
             });
         }
 

@@ -69,3 +69,33 @@ exports.login = async (req, res) => {
         res.status(500).json({ error: 'Error en el login', detalles: error.message });
     }
 };
+
+/**
+ * @function registerOwner
+ * @description Registra un nuevo dueño en la base de datos (Solo Admin).
+ */
+exports.registerOwner = async (req, res) => {
+    try {
+        const { email, password, name } = req.body;
+
+        const existingUser = await prisma.user.findUnique({ where: { email } });
+        if (existingUser) {
+            return res.status(400).json({ error: 'El correo ya está registrado' });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const user = await prisma.user.create({
+            data: {
+                email,
+                password: hashedPassword,
+                name,
+                role: 'OWNER',
+            },
+        });
+
+        res.status(201).json({ mensaje: 'Dueño registrado con éxito', userId: user.id });
+    } catch (error) {
+        res.status(500).json({ error: 'Error al registrar dueño', detalles: error.message });
+    }
+};

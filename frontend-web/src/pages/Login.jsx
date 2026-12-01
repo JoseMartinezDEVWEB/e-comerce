@@ -24,7 +24,11 @@ const Login = () => {
 
         const result = await login(email, password);
         if (result.success) {
-            navigate('/admin');
+            if (result.user?.role === 'ADMIN' || result.user?.role === 'OWNER') {
+                navigate('/admin');
+            } else {
+                navigate('/');
+            }
         } else {
             setError(result.error);
         }
@@ -84,6 +88,10 @@ const Login = () => {
                     >
                         {loading ? 'Iniciando...' : 'Iniciar Sesión'}
                     </button>
+
+                    <p className="text-center text-sm text-gray-600 mt-4">
+                        ¿No tienes cuenta? <Link to="/register" className="text-primary font-semibold">Regístrate</Link>
+                    </p>
                 </form>
             </motion.div>
         </div>

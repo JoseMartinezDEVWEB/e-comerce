@@ -1,12 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ShoppingCart, Star } from 'lucide-react';
+import { useCartStore } from '../store/useCartStore';
 
 /**
  * @component ProductCard
  * @description Tarjeta de producto individual con animaciones de hover y diseño minimalista.
  */
 const ProductCard = ({ product }) => {
+    const addToCart = useCartStore(state => state.addToCart);
+
     return (
         <motion.div
             layout
@@ -21,7 +24,10 @@ const ProductCard = ({ product }) => {
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <button className="absolute bottom-4 right-4 bg-white/90 backdrop-blur p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 text-primary hover:bg-primary hover:text-white">
+                <button 
+                    onClick={(e) => { e.stopPropagation(); addToCart(product); }}
+                    className="absolute bottom-4 right-4 bg-white/90 backdrop-blur p-3 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 text-primary hover:bg-primary hover:text-white"
+                >
                     <ShoppingCart size={20} />
                 </button>
             </div>

@@ -2,6 +2,8 @@ import React from 'react';
 import { ShoppingCart, User, Search, Menu } from 'lucide-react';
 import { useConfigStore } from '../store/useConfigStore';
 import { Link } from 'react-router-dom';
+import { useCartStore } from '../store/useCartStore';
+import CartModal from './CartModal';
 
 /**
  * @component Navbar
@@ -9,8 +11,10 @@ import { Link } from 'react-router-dom';
  */
 const Navbar = () => {
     const { config } = useConfigStore();
+    const { cartItems, toggleCart } = useCartStore();
 
     return (
+        <>
         <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-8">
                 <Link to="/" className="text-2xl font-bold tracking-tight text-primary">
@@ -26,6 +30,7 @@ const Navbar = () => {
                     <Link to="/catalogo" className="hover:text-primary transition-colors">Catálogo</Link>
                     <Link to="/acerca" className="hover:text-primary transition-colors">Nosotros</Link>
                     <Link to="/orientacion" className="hover:text-primary transition-colors">IA Agent</Link>
+                    <Link to="/contacto" className="hover:text-primary transition-colors">Contacto</Link>
                 </div>
             </div>
 
@@ -39,9 +44,11 @@ const Navbar = () => {
                     />
                 </div>
 
-                <button className="p-2 hover:bg-gray-100 rounded-full transition-colors relative">
+                <button onClick={toggleCart} className="p-2 hover:bg-gray-100 rounded-full transition-colors relative">
                     <ShoppingCart size={22} className="text-gray-700" />
-                    <span className="absolute top-0 right-0 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                    {cartItems.length > 0 && (
+                        <span className="absolute top-0 right-0 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">{cartItems.length}</span>
+                    )}
                 </button>
 
                 <Link to="/login" className="p-2 hover:bg-gray-100 rounded-full transition-colors">
@@ -53,6 +60,8 @@ const Navbar = () => {
                 </button>
             </div>
         </nav>
+        <CartModal />
+        </>
     );
 };
 
